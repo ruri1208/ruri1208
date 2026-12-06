@@ -1,5 +1,5 @@
 ## Hi there 👋
-# Hi, I'm ruri1208
+# Hi, I'm Ruri
 
 Building iOS & iPadOS apps focused on clean local storage, customizability, and zero feature bloat.
 
