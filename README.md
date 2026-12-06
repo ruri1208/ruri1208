@@ -1,5 +1,10 @@
 ## Hi there 👋
+# Hi, I'm ruri1208
 
+Building iOS & iPadOS apps focused on clean local storage, customizability, and zero feature bloat.
+
+## Featured Project
+- **[DiaryX](https://github.com/ruri1208/DiaryX)** — Free-form canvas journaling & scrapbooking app for iOS/iPadOS (.ipa), 100% offline & privacy-first, with full UI background/icon customization and multi-language support (EN / 繁中 / 简体 / 日本語).
 <!--
 **ruri1208/ruri1208** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
