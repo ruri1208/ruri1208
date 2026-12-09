@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+
+  <meta name="description" content="Ruri — Independent iOS and iPadOS developer building thoughtful apps with Swift and SwiftUI.">
+  <meta property="og:title" content="Ruri — Independent Developer">
+  <meta property="og:description" content="Building thoughtful experiences for Apple platforms.">
+  <meta property="og:type" content="website">
+
+  <title>Ruri — Independent Developer</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --surface: rgba(255,255,255,.78);
+      --text: #17191f;
+      --muted: #687080;
+      --line: rgba(25,32,45,.09);
+      --accent: #536dfe;
+      --accent-soft: #edf0ff;
+      --shadow: 0 18px 55px rgba(27,36,64,.07);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(
+          ellipse at 10% 0%,
+          rgba(112,133,255,.10),
+          transparent 34rem
+        ),
+        radial-gradient(
+          ellipse at 95% 18%,
+          rgba(115,190,190,.10),
+          transparent 30rem
+        ),
+        var(--bg);
+
+      color: var(--text);
+
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans",
+        "Noto Sans TC",
+        "Noto Sans SC",
+        "Noto Sans JP",
+        sans-serif;
+
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(83,109,254,.35);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    header {
+      padding: 26px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 750;
+      letter-spacing: -.03em;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(145deg,#7185ff,#5266df);
+      box-shadow: 0 8px 20px rgba(83,109,254,.25);
+      font-size: 15px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-right a:hover {
+      color: var(--text);
+    }
+
+    .lang-select {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.8);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Language visibility */
+
+    [data-lang] {
+      display: none;
+    }
+
+    body.lang-en [data-lang="en"],
+    body.lang-zh-tw [data-lang="zh-tw"],
+    body.lang-zh-cn [data-lang="zh-cn"],
+    body.lang-ja [data-lang="ja"] {
+      display: initial;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 104px 0 88px;
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.62);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #42b883;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(66,184,131,.12);
+    }
+
+    h1 {
+      margin: 25px 0 18px;
+      font-size: clamp(46px,8vw,82px);
+      line-height: 1.08;
+      letter-spacing: -.065em;
+      font-weight: 780;
+    }
+
+    .gradient {
+      background: linear-gradient(
+        100deg,
+        #5268ed 8%,
+        #7a80d8 48%,
+        #399c9a 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: clamp(17px,2.3vw,20px);
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 13px;
+      font-weight: 650;
+      font-size: 14px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary {
+      color: white;
+      background: #20232c;
+      box-shadow: 0 9px 22px rgba(24,29,42,.15);
+    }
+
+    .secondary {
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 26px 0 70px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 5px 0 0;
+      font-size: 30px;
+      letter-spacing: -.045em;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Projects */
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .project {
+      min-height: 260px;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+
+      display: flex;
+      flex-direction: column;
+
+      transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 65px rgba(27,36,64,.11);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: #586174;
+      background: #f0f2f6;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 22px;
+      letter-spacing: -.035em;
+    }
+
+    .project p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .project-link {
+      margin-top: auto;
+      padding-top: 22px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Principles */
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .principle {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 15px;
+    }
+
+    .principle span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* Contact */
+
+    .contact {
+      padding: 34px;
+      border-radius: var(--radius);
+      background: #20232c;
+      color: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+
+      box-shadow: 0 20px 50px rgba(24,29,42,.16);
+    }
+
+    .contact h2 {
+      margin: 0 0 7px;
+    }
+
+    .contact p {
+      margin: 0;
+      color: rgba(255,255,255,.66);
+      font-size: 14px;
+    }
+
+    .contact .button {
+      color: #20232c;
+      background: white;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 30px, 560px);
+      }
+
+      header {
+        padding: 18px 0;
+      }
+
+      .nav-right {
+        gap: 13px;
+      }
+
+      .nav-right .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 78px 0 66px;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        min-height: 230px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 27px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="lang-en">
+
+  <!-- Navigation -->
+
+  <header class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+
+      <a class="brand" href="#">
+        <span class="mark">R</span>
+        <span>Ruri<span style="color:#8991a1">.</span></span>
+      </a>
+
+      <div class="nav-right">
+
+        <a class="nav-link" href="#projects">
+          <span data-lang="en">Projects</span>
+          <span data-lang="zh-tw">作品</span>
+          <span data-lang="zh-cn">项目</span>
+          <span data-lang="ja">プロジェクト</span>
+        </a>
+
+        <a class="nav-link" href="#about">
+          <span data-lang="en">About</span>
+          <span data-lang="zh-tw">關於</span>
+          <span data-lang="zh-cn">关于</span>
+          <span data-lang="ja">プロフィール</span>
+        </a>
+
+        <a class="nav-link" href="#contact">
+          <span data-lang="en">Contact</span>
+          <span data-lang="zh-tw">聯絡</span>
+          <span data-lang="zh-cn">联系</span>
+          <span data-lang="ja">連絡先</span>
+        </a>
+
+        <select
+          class="lang-select"
+          id="languageSelect"
+          aria-label="Select language"
+        >
+          <option value="en">English</option>
+          <option value="zh-tw">繁體中文</option>
+          <option value="zh-cn">简体中文</option>
+          <option value="ja">日本語</option>
+        </select>
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <!-- Hero -->
+
+      <section class="hero">
+
+        <div class="eyebrow">
+          <span class="dot"></span>
+
+          <span data-lang="en">Independent iOS &amp; iPadOS Developer</span>
+          <span data-lang="zh-tw">獨立 iOS / iPadOS 開發者</span>
+          <span data-lang="zh-cn">独立 iOS / iPadOS 开发者</span>
+          <span data-lang="ja">独立 iOS / iPadOS 開発者</span>
+        </div>
+
+        <h1>
+          <span data-lang="en">
+            Thoughtful apps.<br>
+            <span class="gradient">Made with purpose.</span>
+          </span>
+
+          <span data-lang="zh-tw">
+            打造純粹的 App，<br>
+            <span class="gradient">讓每個細節都有意義。</span>
+          </span>
+
+          <span data-lang="zh-cn">
+            打造纯粹的 App，<br>
+            <span class="gradient">让每个细节都有意义。</span>
+          </span>
+
+          <span data-lang="ja">
+            丁寧なアプリを。<br>
+            <span class="gradient">想いを込めて。</span>
+          </span>
+        </h1>
+
+        <p class="lead">
+          <span data-lang="en">
+            I'm Ruri, an independent developer focused on clean,
+            privacy-first experiences for Apple platforms.
+            I believe software should feel intuitive, stay out of your way,
+            and give users control.
+          </span>
+
+          <span data-lang="zh-tw">
+            我是 Ruri，專注於 Apple 平台的獨立開發者。
+            我重視簡潔、隱私與使用者自主權，希望軟體直覺好用、
+            不造成負擔，並把控制權交還給使用者。
+          </span>
+
+          <span data-lang="zh-cn">
+            我是 Ruri，专注于 Apple 平台的独立开发者。
+            我重视简洁、隐私与用户自主权，希望软件直观易用、
+            不造成负担，并将控制权交还给用户。
+          </span>
+
+          <span data-lang="ja">
+            Ruriです。Appleプラットフォーム向けのアプリを
+            個人で開発しています。シンプルさ、プライバシー、
+            そしてユーザー自身がコントロールできる体験を大切にしています。
+          </span>
+        </p>
+
+        <div class="actions">
+
+          <a class="button primary" href="#projects">
+            <span data-lang="en">Explore projects</span>
+            <span data-lang="zh-tw">探索作品</span>
+            <span data-lang="zh-cn">探索项目</span>
+            <span data-lang="ja">作品を見る</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            class="button secondary"
+            href="https://github.com/ruri1208"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Projects -->
+
+      <section id="projects">
+
+        <div class="section-head">
+
+          <div>
+            <div class="section-kicker">
+              <span data-lang="en">Selected work</span>
+              <span data-lang="zh-tw">精選作品</span>
+              <span data-lang="zh-cn">精选作品</span>
+              <span data-lang="ja">主なプロジェクト</span>
+            </div>
+
+            <h2>
+              <span data-lang="en">Projects</span>
+              <span data-lang="zh-tw">開發專案</span>
+              <span data-lang="zh-cn">开发项目</span>
+              <span data-lang="ja">プロジェクト</span>
+            </h2>
+          </div>
+
+          <div class="section-note">
+            <span data-lang="en">A few things I'm building.</span>
+            <span data-lang="zh-tw">持續打造中的作品。</span>
+            <span data-lang="zh-cn">正在持续开发的作品。</span>
+            <span data-lang="ja">現在開発しているプロジェクト。</span>
+          </div>
+
+        </div>
+
+        <div class="projects">
+
+          <!-- DiaryX -->
+
+          <a
+            class="project"
+            href="https://github.com/ruri1208/DiaryX"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="project-top">
+              <div class="project-icon">✳</div>
+              <span class="tag">iOS · iPadOS</span>
+            </div>
+
+            <h3>DiaryX</h3>
+
+            <p>
+              <span data-lang="en">
+                A free-form canvas journal designed around privacy
+                and creative freedom. Fully offline, no ads,
+                no accounts, and deeply customizable.
+              </span>
+
+              <span data-lang="zh-tw">
+                以隱私與創作自由為核心的自由畫布手帳。
+                完全離線、無廣告、免帳號，並提供高度自訂能力。
+              </span>
+
+              <span data-lang="zh-cn">
+                以隐私与创作自由为核心的自由画布手帐。
+                完全离线、无广告、无需账号，并提供高度自定义能力。
+              </span>
+
+              <span data-lang="ja">
+                プライバシーと創作の自由を大切にした
+                フリーフォームキャンバス型ジャーナル。
+                完全オフライン、広告なし、アカウント不要で、
+                高いカスタマイズ性を備えています。
+              </span>
+            </p>
+
+            <div class="project-link">
+              <span data-lang="en">View project</span>
+              <span data-lang="zh-tw">查看專案</span>
+              <span data-lang="zh-cn">查看项目</span>
+              <span data-lang="ja">プロジェクトを見る</span>
+              ↗
+            </div>
+
+          </a>
+
+          <!-- LiveContainerSwift -->
+
+          <a
+            class="project"
+            href="https://github.com/ruri1208/LiveContainerSwift"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="project-top">
+              <div class="project-icon">⌘</div>
+              <span class="tag">Swift · SwiftUI</span>
+            </div>
+
+            <h3>LiveContainerSwift</h3>
+
+            <p>
+              <span data-lang="en">
+                An independent, pure Swift iOS app-container project,
+                built with SwiftUI and Swift Playgrounds.
+                Focused on integrated signing and a straightforward
+                guest-app management experience.
+              </span>
+
+              <span data-lang="zh-tw">
+                以純 Swift、SwiftUI 與 Swift Playgrounds 打造的
+                獨立 iOS App 容器專案，著重整合簽署流程
+                與直覺的 Guest App 管理體驗。
+              </span>
+
+              <span data-lang="zh-cn">
+                使用纯 Swift、SwiftUI 与 Swift Playgrounds
+                打造的独立 iOS App 容器项目，注重整合签名流程
+                与直观的 Guest App 管理体验。
+              </span>
+
+              <span data-lang="ja">
+                SwiftUI と Swift Playgrounds で開発する、
+                独立した純 Swift 製 iOS アプリコンテナプロジェクト。
+                署名機能の統合と、シンプルな Guest App 管理を重視しています。
+              </span>
+            </p>
+
+            <div class="project-link">
+              <span data-lang="en">View project</span>
+              <span data-lang="zh-tw">查看專案</span>
+              <span data-lang="zh-cn">查看项目</span>
+              <span data-lang="ja">プロジェクトを見る</span>
+              ↗
+            </div>
+
+          </a>
+
+        </div>
+      </section>
+
+      <!-- About -->
+
+      <section id="about">
+
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <span data-lang="en">What matters</span>
+              <span data-lang="zh-tw">設計理念</span>
+              <span data-lang="zh-cn">设计理念</span>
+              <span data-lang="ja">大切にしていること</span>
+            </div>
+
+            <h2>
+              <span data-lang="en">A simple philosophy</span>
+              <span data-lang="zh-tw">簡單而明確的原則</span>
+              <span data-lang="zh-cn">简单而明确的原则</span>
+              <span data-lang="ja">シンプルな開発理念</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="principles">
+
+          <div class="principle">
+            <strong>
+              <span data-lang="en">Privacy first</span>
+              <span data-lang="zh-tw">隱私優先</span>
+              <span data-lang="zh-cn">隐私优先</span>
+              <span data-lang="ja">プライバシーを最優先</span>
+            </strong>
+
+            <span>
+              <span data-lang="en">
+                Keep personal data local whenever possible.
+                Respect the user's space and choices.
+              </span>
+
+              <span data-lang="zh-tw">
+                盡可能讓個人資料留在本機，
+                尊重使用者的空間與選擇。
+              </span>
+
+              <span data-lang="zh-cn">
+                尽可能让个人数据保留在本地，
+                尊重用户的空间与选择。
+              </span>
+
+              <span data-lang="ja">
+                可能な限り個人データをローカルに保存し、
+                ユーザーの選択とプライバシーを尊重します。
+              </span>
+            </span>
+          </div>
+
+          <div class="principle">
+            <strong>
+              <span data-lang="en">Less, but better</span>
+              <span data-lang="zh-tw">少而精</span>
+              <span data-lang="zh-cn">少而精</span>
+              <span data-lang="ja">シンプルで、より良く</span>
+            </strong>
+
+            <span>
+              <span data-lang="en">
+                Avoid feature bloat. Every feature should
+                have a clear reason to exist.
+              </span>
+
+              <span data-lang="zh-tw">
+                避免功能膨脹，每項功能都應該有
+                清楚存在的理由。
+              </span>
+
+              <span data-lang="zh-cn">
+                避免功能膨胀，每项功能都应该有
+                明确存在的理由。
+              </span>
+
+              <span data-lang="ja">
+                不必要な機能を増やさず、
+                すべての機能に明確な目的を持たせます。
+              </span>
+            </span>
+          </div>
+
+          <div class="principle">
+            <strong>
+              <span data-lang="en">Made for Apple platforms</span>
+              <span data-lang="zh-tw">融入 Apple 生態</span>
+              <span data-lang="zh-cn">融入 Apple 生态</span>
+              <span data-lang="ja">Apple プラットフォーム向け</span>
+            </strong>
+
+            <span>
+              <span data-lang="en">
+                Build with native technologies and interfaces
+                that feel at home on iPhone and iPad.
+              </span>
+
+              <span data-lang="zh-tw">
+                運用原生技術，打造適合 iPhone 與 iPad
+                使用習慣的介面。
+              </span>
+
+              <span data-lang="zh-cn">
+                运用原生技术，打造符合 iPhone 与 iPad
+                使用习惯的界面。
+              </span>
+
+              <span data-lang="ja">
+                ネイティブ技術を活用し、
+                iPhone と iPad に自然に馴染む体験を作ります。
+              </span>
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Contact -->
+
+      <section id="contact">
+
+        <div class="contact">
+
+          <div>
+            <h2>
+              <span data-lang="en">Let's connect.</span>
+              <span data-lang="zh-tw">保持聯繫。</span>
+              <span data-lang="zh-cn">保持联系。</span>
+              <span data-lang="ja">つながりましょう。</span>
+            </h2>
+
+            <p>
+              <span data-lang="en">
+                Explore my work, follow updates,
+                or get in touch through GitHub.
+              </span>
+
+              <span data-lang="zh-tw">
+                歡迎透過 GitHub 查看作品、追蹤更新或交流想法。
+              </span>
+
+              <span data-lang="zh-cn">
+                欢迎通过 GitHub 查看作品、关注更新或交流想法。
+              </span>
+
+              <span data-lang="ja">
+                GitHub で作品をチェックしたり、
+                開発の更新をフォローしたり、お気軽にご連絡ください。
+              </span>
+            </p>
+          </div>
+
+          <a
+            class="button"
+            href="https://github.com/ruri1208"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit GitHub ↗
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="wrap footer-inner">
+
+      <span>
+        © <span id="year"></span> Ruri.
+
+        <span data-lang="en">Built with care.</span>
+        <span data-lang="zh-tw">用心打造。</span>
+        <span data-lang="zh-cn">用心打造。</span>
+        <span data-lang="ja">心を込めて制作。</span>
+      </span>
+
+      <span>
+        <a
+          href="https://github.com/ruri1208"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        ·
+
+        <span data-lang="en">Independent developer</span>
+        <span data-lang="zh-tw">獨立開發者</span>
+        <span data-lang="zh-cn">独立开发者</span>
+        <span data-lang="ja">独立開発者</span>
+      </span>
+
+    </div>
+  </footer>
+
+  <!-- Language Switcher -->
+
+  <script>
+    const languageSelect =
+      document.getElementById("languageSelect");
+
+    const supportedLanguages = [
+      "en",
+      "zh-tw",
+      "zh-cn",
+      "ja"
+    ];
+
+    function setLanguage(language) {
+      if (!supportedLanguages.includes(language)) {
+        language = "en";
+      }
+
+      document.body.classList.remove(
+        "lang-en",
+        "lang-zh-tw",
+        "lang-zh-cn",
+        "lang-ja"
+      );
+
+      document.body.classList.add("lang-" + language);
+
+      document.documentElement.lang = {
+        "en": "en",
+        "zh-tw": "zh-Hant",
+        "zh-cn": "zh-Hans",
+        "ja": "ja"
+      }[language];
+
+      languageSelect.value = language;
+
+      try {
+        localStorage.setItem("ruri-site-language", language);
+      } catch (error) {
+        // Language switching still works if storage is unavailable.
+      }
+    }
+
+    languageSelect.addEventListener("change", function () {
+      setLanguage(this.value);
+    });
+
+    // Restore saved language, otherwise use browser preference.
+    let initialLanguage = "en";
+
+    try {
+      const savedLanguage =
+        localStorage.getItem("ruri-site-language");
+
+      if (supportedLanguages.includes(savedLanguage)) {
+        initialLanguage = savedLanguage;
+      } else {
+        const browserLanguage =
+          navigator.language.toLowerCase();
+
+        if (browserLanguage.startsWith("zh")) {
+          initialLanguage =
+            browserLanguage.includes("tw") ||
+            browserLanguage.includes("hk") ||
+            browserLanguage.includes("hant")
+              ? "zh-tw"
+              : "zh-cn";
+        } else if (browserLanguage.startsWith("ja")) {
+          initialLanguage = "ja";
+        }
+      }
+    } catch (error) {
+      // Fall back to English.
+    }
+
+    setLanguage(initialLanguage);
+
+    // Current year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
