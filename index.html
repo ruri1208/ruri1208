@@ -1,14 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#fdf8fa">
 
-  <meta name="description" content="Ruri — Independent iOS and iPadOS developer building thoughtful apps with Swift and SwiftUI.">
+  <meta name="description" content="Ruri — Independent iOS and iPadOS developer building thoughtful, privacy-first apps with Swift and SwiftUI.">
   <meta property="og:title" content="Ruri — Independent Developer">
-  <meta property="og:description" content="Building thoughtful experiences for Apple platforms.">
+  <meta property="og:description" content="Building clean, privacy-first experiences for iOS and iPadOS.">
   <meta property="og:type" content="website">
 
   <title>Ruri — Independent Developer</title>
@@ -16,15 +15,19 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f7f8fa;
-      --surface: rgba(255,255,255,.78);
-      --text: #17191f;
-      --muted: #687080;
-      --line: rgba(25,32,45,.09);
-      --accent: #536dfe;
-      --accent-soft: #edf0ff;
-      --shadow: 0 18px 55px rgba(27,36,64,.07);
-      --radius: 24px;
+      --bg: #fdf8fa;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --text: #22252e;
+      --muted: #5d6472;
+      --line: rgba(34, 37, 46, 0.08);
+      --accent: #d96b96;
+      --accent-secondary: #6878f0;
+      --accent-soft: #fff0f5;
+      --dark-card: #20232c;
+      --shadow: 0 14px 38px rgba(45, 28, 42, 0.05);
+      --shadow-hover: 0 22px 52px rgba(45, 28, 42, 0.09);
+      --radius: 22px;
     }
 
     * {
@@ -39,19 +42,22 @@
       margin: 0;
       background:
         radial-gradient(
-          ellipse at 10% 0%,
-          rgba(112,133,255,.10),
+          ellipse at 12% 0%,
+          rgba(217, 107, 150, 0.11),
           transparent 34rem
         ),
         radial-gradient(
-          ellipse at 95% 18%,
-          rgba(115,190,190,.10),
-          transparent 30rem
+          ellipse at 92% 14%,
+          rgba(120, 136, 255, 0.10),
+          transparent 32rem
+        ),
+        radial-gradient(
+          ellipse at 50% 85%,
+          rgba(110, 196, 188, 0.07),
+          transparent 36rem
         ),
         var(--bg);
-
       color: var(--text);
-
       font-family:
         -apple-system,
         BlinkMacSystemFont,
@@ -61,7 +67,6 @@
         "Noto Sans SC",
         "Noto Sans JP",
         sans-serif;
-
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
@@ -72,20 +77,27 @@
     }
 
     a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid rgba(83,109,254,.35);
-      outline-offset: 4px;
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(217, 107, 150, 0.35);
+      outline-offset: 3px;
     }
 
     .wrap {
-      width: min(1080px, calc(100% - 40px));
+      width: min(1040px, calc(100% - 40px));
       margin: 0 auto;
     }
 
     /* Navigation */
-
     header {
-      padding: 26px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 16px 0;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(253, 248, 250, 0.72);
+      border-bottom: 1px solid rgba(34, 37, 46, 0.05);
     }
 
     .nav {
@@ -100,7 +112,8 @@
       align-items: center;
       gap: 11px;
       font-weight: 750;
-      letter-spacing: -.03em;
+      font-size: 16px;
+      letter-spacing: -0.025em;
     }
 
     .mark {
@@ -109,10 +122,11 @@
       border-radius: 13px;
       display: grid;
       place-items: center;
-      color: white;
-      background: linear-gradient(145deg,#7185ff,#5266df);
-      box-shadow: 0 8px 20px rgba(83,109,254,.25);
+      color: #ffffff;
+      background: linear-gradient(145deg, #e278a2, #6d7ef5);
+      box-shadow: 0 8px 20px rgba(217, 107, 150, 0.24);
       font-size: 15px;
+      font-weight: 800;
     }
 
     .nav-right {
@@ -129,17 +143,18 @@
 
     .lang-select {
       border: 1px solid var(--line);
-      background: rgba(255,255,255,.8);
+      background: var(--surface-solid);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       font: inherit;
       font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
     }
 
     /* Language visibility */
-
     [data-lang] {
       display: none;
     }
@@ -152,47 +167,47 @@
     }
 
     /* Hero */
-
     .hero {
-      padding: 104px 0 88px;
-      max-width: 800px;
+      padding: 86px 0 76px;
+      max-width: 780px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 7px 12px;
+      padding: 7px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
       color: var(--muted);
-      background: rgba(255,255,255,.62);
+      background: var(--surface);
       font-size: 13px;
       font-weight: 600;
+      box-shadow: 0 4px 14px rgba(45, 28, 42, 0.03);
     }
 
     .dot {
       width: 7px;
       height: 7px;
-      background: #42b883;
+      background: #3eb489;
       border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(66,184,131,.12);
+      box-shadow: 0 0 0 4px rgba(62, 180, 137, 0.16);
     }
 
     h1 {
-      margin: 25px 0 18px;
-      font-size: clamp(46px,8vw,82px);
-      line-height: 1.08;
-      letter-spacing: -.065em;
+      margin: 22px 0 18px;
+      font-size: clamp(42px, 7.2vw, 74px);
+      line-height: 1.12;
+      letter-spacing: -0.045em;
       font-weight: 780;
     }
 
     .gradient {
       background: linear-gradient(
-        100deg,
-        #5268ed 8%,
-        #7a80d8 48%,
-        #399c9a 100%
+        105deg,
+        #d96b96 5%,
+        #767cf0 55%,
+        #359a94 100%
       );
       -webkit-background-clip: text;
       background-clip: text;
@@ -200,29 +215,29 @@
     }
 
     .lead {
-      max-width: 660px;
+      max-width: 650px;
       color: var(--muted);
-      font-size: clamp(17px,2.3vw,20px);
-      line-height: 1.8;
+      font-size: clamp(16.5px, 2.1vw, 19px);
+      line-height: 1.82;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 30px;
+      margin-top: 28px;
     }
 
     .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 12px 18px;
-      border-radius: 13px;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
       font-weight: 650;
       font-size: 14px;
-      transition: transform .18s ease, box-shadow .18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
 
     .button:hover {
@@ -230,20 +245,29 @@
     }
 
     .primary {
-      color: white;
-      background: #20232c;
-      box-shadow: 0 9px 22px rgba(24,29,42,.15);
+      color: #ffffff;
+      background: var(--accent);
+      box-shadow: 0 10px 22px rgba(217, 107, 150, 0.24);
+    }
+
+    .primary:hover {
+      background: #c85884;
     }
 
     .secondary {
-      background: white;
+      background: var(--surface-solid);
+      color: var(--text);
       border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .secondary:hover {
+      background: #fafbfc;
     }
 
     /* Sections */
-
     section {
-      padding: 26px 0 70px;
+      padding: 24px 0 64px;
     }
 
     .section-head {
@@ -258,14 +282,14 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: 750;
-      letter-spacing: .13em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
     h2 {
-      margin: 5px 0 0;
-      font-size: 30px;
-      letter-spacing: -.045em;
+      margin: 6px 0 0;
+      font-size: clamp(26px, 3.5vw, 32px);
+      letter-spacing: -0.03em;
     }
 
     .section-note {
@@ -274,33 +298,29 @@
     }
 
     /* Projects */
-
     .projects {
       display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .project {
-      min-height: 260px;
-      padding: 27px;
+      min-height: 264px;
+      padding: 28px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
-
+      backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
-
-      transition:
-        transform .2s ease,
-        box-shadow .2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .project:hover {
       transform: translateY(-4px);
-      box-shadow: 0 24px 65px rgba(27,36,64,.11);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(217, 107, 150, 0.25);
     }
 
     .project-top {
@@ -322,25 +342,30 @@
       font-weight: 800;
     }
 
+    .project:nth-child(2) .project-icon {
+      background: #eef1ff;
+      color: var(--accent-secondary);
+    }
+
     .tag {
-      font-size: 11px;
-      color: #586174;
-      background: #f0f2f6;
-      padding: 5px 9px;
+      font-size: 11.5px;
+      color: #565e6d;
+      background: #f4f5f8;
+      padding: 5px 10px;
       border-radius: 999px;
       font-weight: 700;
     }
 
     h3 {
-      margin: 22px 0 8px;
+      margin: 20px 0 8px;
       font-size: 22px;
-      letter-spacing: -.035em;
+      letter-spacing: -0.025em;
     }
 
     .project p {
       margin: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.8;
     }
 
@@ -352,94 +377,109 @@
       font-weight: 700;
     }
 
-    /* Principles */
+    .project:nth-child(2) .project-link {
+      color: var(--accent-secondary);
+    }
 
+    /* Principles */
     .principles {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .principle {
-      padding: 21px;
+      padding: 24px;
       border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255,255,255,.58);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(45, 28, 42, 0.03);
     }
 
     .principle strong {
       display: block;
-      margin-bottom: 7px;
-      font-size: 15px;
+      margin-bottom: 8px;
+      font-size: 15.5px;
     }
 
     .principle span {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.8;
     }
 
     /* Contact */
-
     .contact {
-      padding: 34px;
+      padding: 36px 34px;
       border-radius: var(--radius);
-      background: #20232c;
-      color: white;
-
+      background: var(--dark-card);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 25px;
-
-      box-shadow: 0 20px 50px rgba(24,29,42,.16);
+      gap: 24px;
+      box-shadow: 0 20px 46px rgba(32, 35, 44, 0.15);
     }
 
     .contact h2 {
-      margin: 0 0 7px;
+      margin: 0 0 6px;
+      color: #ffffff;
     }
 
     .contact p {
       margin: 0;
-      color: rgba(255,255,255,.66);
+      color: rgba(255, 255, 255, 0.72);
       font-size: 14px;
     }
 
     .contact .button {
-      color: #20232c;
-      background: white;
+      color: var(--dark-card);
+      background: #ffffff;
       white-space: nowrap;
     }
 
     /* Footer */
-
     footer {
-      padding: 26px 0 38px;
+      padding: 24px 0 38px;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 12.5px;
       border-top: 1px solid var(--line);
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
 
+    .footer-inner a:hover {
+      color: var(--accent);
+    }
+
     /* Responsive */
+    @media (max-width: 760px) {
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+    }
 
     @media (max-width: 700px) {
       .wrap {
-        width: min(100% - 30px, 560px);
+        width: min(100% - 32px, 560px);
       }
 
       header {
-        padding: 18px 0;
+        padding: 14px 0;
       }
 
       .nav-right {
-        gap: 13px;
+        gap: 12px;
       }
 
       .nav-right .nav-link {
@@ -447,19 +487,12 @@
       }
 
       .hero {
-        padding: 78px 0 66px;
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
+        padding: 64px 0 56px;
       }
 
       .project {
-        min-height: 230px;
-      }
-
-      .principles {
-        grid-template-columns: 1fr;
+        min-height: 220px;
+        padding: 24px;
       }
 
       .section-head {
@@ -471,7 +504,7 @@
       .contact {
         align-items: flex-start;
         flex-direction: column;
-        padding: 27px;
+        padding: 28px 24px;
       }
     }
 
@@ -489,63 +522,62 @@
 <body class="lang-en">
 
   <!-- Navigation -->
+  <header>
+    <div class="wrap">
+      <nav class="nav" aria-label="Main navigation">
 
-  <header class="wrap">
-    <nav class="nav" aria-label="Main navigation">
-
-      <a class="brand" href="#">
-        <span class="mark">R</span>
-        <span>Ruri<span style="color:#8991a1">.</span></span>
-      </a>
-
-      <div class="nav-right">
-
-        <a class="nav-link" href="#projects">
-          <span data-lang="en">Projects</span>
-          <span data-lang="zh-tw">作品</span>
-          <span data-lang="zh-cn">项目</span>
-          <span data-lang="ja">プロジェクト</span>
+        <a class="brand" href="#">
+          <span class="mark">R</span>
+          <span>Ruri<span style="color:var(--accent);">.</span></span>
         </a>
 
-        <a class="nav-link" href="#about">
-          <span data-lang="en">About</span>
-          <span data-lang="zh-tw">關於</span>
-          <span data-lang="zh-cn">关于</span>
-          <span data-lang="ja">プロフィール</span>
-        </a>
+        <div class="nav-right">
 
-        <a class="nav-link" href="#contact">
-          <span data-lang="en">Contact</span>
-          <span data-lang="zh-tw">聯絡</span>
-          <span data-lang="zh-cn">联系</span>
-          <span data-lang="ja">連絡先</span>
-        </a>
+          <a class="nav-link" href="#projects">
+            <span data-lang="en">Projects</span>
+            <span data-lang="zh-tw">作品</span>
+            <span data-lang="zh-cn">项目</span>
+            <span data-lang="ja">プロジェクト</span>
+          </a>
 
-        <select
-          class="lang-select"
-          id="languageSelect"
-          aria-label="Select language"
-        >
-          <option value="en">English</option>
-          <option value="zh-tw">繁體中文</option>
-          <option value="zh-cn">简体中文</option>
-          <option value="ja">日本語</option>
-        </select>
+          <a class="nav-link" href="#about">
+            <span data-lang="en">About</span>
+            <span data-lang="zh-tw">關於</span>
+            <span data-lang="zh-cn">关于</span>
+            <span data-lang="ja">プロフィール</span>
+          </a>
 
-      </div>
-    </nav>
+          <a class="nav-link" href="#contact">
+            <span data-lang="en">Contact</span>
+            <span data-lang="zh-tw">聯絡</span>
+            <span data-lang="zh-cn">联系</span>
+            <span data-lang="ja">連絡先</span>
+          </a>
+
+          <select
+            class="lang-select"
+            id="languageSelect"
+            aria-label="Select language"
+          >
+            <option value="en">English</option>
+            <option value="zh-tw">繁體中文</option>
+            <option value="zh-cn">简体中文</option>
+            <option value="ja">日本語</option>
+          </select>
+
+        </div>
+      </nav>
+    </div>
   </header>
 
   <main>
     <div class="wrap">
 
       <!-- Hero -->
-
       <section class="hero">
 
         <div class="eyebrow">
           <span class="dot"></span>
-
           <span data-lang="en">Independent iOS &amp; iPadOS Developer</span>
           <span data-lang="zh-tw">獨立 iOS / iPadOS 開發者</span>
           <span data-lang="zh-cn">独立 iOS / iPadOS 开发者</span>
@@ -608,7 +640,7 @@
             <span data-lang="zh-tw">探索作品</span>
             <span data-lang="zh-cn">探索项目</span>
             <span data-lang="ja">作品を見る</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">→</span>
           </a>
 
           <a
@@ -624,7 +656,6 @@
       </section>
 
       <!-- Projects -->
-
       <section id="projects">
 
         <div class="section-head">
@@ -657,7 +688,6 @@
         <div class="projects">
 
           <!-- DiaryX -->
-
           <a
             class="project"
             href="https://github.com/ruri1208/DiaryX"
@@ -708,7 +738,6 @@
           </a>
 
           <!-- LiveContainerSwift -->
-
           <a
             class="project"
             href="https://github.com/ruri1208/LiveContainerSwift"
@@ -764,7 +793,6 @@
       </section>
 
       <!-- About -->
-
       <section id="about">
 
         <div class="section-head">
@@ -884,7 +912,6 @@
       </section>
 
       <!-- Contact -->
-
       <section id="contact">
 
         <div class="contact">
@@ -934,7 +961,6 @@
   </main>
 
   <!-- Footer -->
-
   <footer>
     <div class="wrap footer-inner">
 
@@ -967,7 +993,6 @@
   </footer>
 
   <!-- Language Switcher -->
-
   <script>
     const languageSelect =
       document.getElementById("languageSelect");
@@ -1013,7 +1038,6 @@
       setLanguage(this.value);
     });
 
-    // Restore saved language, otherwise use browser preference.
     let initialLanguage = "en";
 
     try {
@@ -1043,7 +1067,6 @@
 
     setLanguage(initialLanguage);
 
-    // Current year
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
